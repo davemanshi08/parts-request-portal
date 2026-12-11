@@ -1,0 +1,14 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2>New parts request</h2>
+  <div class="grid">
+    <label>Part number <input formControlName="partNumber" /></label>
+    <label>Description <input formControlName="description" /></label>
+    <label>Quantity <input type="number" formControlName="quantity" /></label>
+    <label>VIN <input formControlName="vin" maxlength="17" class="mono" /></label>
+    <label>Requested by <input formControlName="requestedBy" /></label>
+  </div>
+  @if (form.controls.vin.touched && form.controls.vin.invalid) {
+    <p class="error">VIN must be 17 characters (letters I, O and Q are not allowed).</p>
+  }
+  <button type="submit">Submit request</button>
+</form>

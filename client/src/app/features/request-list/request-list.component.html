@@ -1,0 +1,41 @@
+<section class="toolbar">
+  <h2>Parts requests</h2>
+  <label>
+    Status
+    <select (change)="onFilter($any($event.target).value)" aria-label="Filter by status">
+      <option value="">All</option>
+      @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+    </select>
+  </label>
+</section>
+
+@if (error$ | async; as error) { <p class="error" role="alert">{{ error }}</p> }
+@if (loading$ | async) { <p class="muted">Loading…</p> }
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Part</th><th>Qty</th><th>VIN</th><th>Requested by</th><th>Stock</th><th>Status</th><th>Updated</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (r of requests$ | async; track r.id) {
+        <tr>
+          <td><strong>{{ r.partNumber }}</strong><br /><span class="muted">{{ r.description }}</span></td>
+          <td>{{ r.quantity }}</td>
+          <td class="mono">{{ r.vin }}</td>
+          <td>{{ r.requestedBy }}</td>
+          <td>{{ r.inStock ? 'In stock' : 'Backorder' }}</td>
+          <td><span class="badge" [attr.data-status]="r.status">{{ r.status }}</span></td>
+          <td>{{ r.updatedAtUtc | date: 'short' }}</td>
+          <td class="actions">
+            @for (n of next[r.status]; track n) {
+              <button type="button" (click)="move(r.id, n)">{{ n === 'Fulfilled' ? 'Mark fulfilled' : n === 'Approved' ? 'Approve' : 'Reject' }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="8" class="muted">No requests yet.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

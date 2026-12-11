@@ -1,0 +1,8 @@
+<header>
+  <h1>{{ title }}</h1>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Requests</a>
+    <a routerLink="/new" routerLinkActive="active">New request</a>
+  </nav>
+</header>
+<main><router-outlet /></main>

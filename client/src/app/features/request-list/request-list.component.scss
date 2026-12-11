@@ -1,0 +1,12 @@
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+.muted { color: #6b7280; }
+.mono { font-family: ui-monospace, monospace; }
+.error { color: #b91c1c; }
+.actions { display: flex; gap: .25rem; flex-wrap: wrap; }
+.badge { padding: .1rem .5rem; border-radius: 999px; background: #f3f4f6; }
+.badge[data-status='Approved'] { background: #dcfce7; }
+.badge[data-status='Rejected'] { background: #fee2e2; }
+.badge[data-status='Fulfilled'] { background: #dbeafe; }

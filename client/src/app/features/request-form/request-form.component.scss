@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-bottom: .75rem; }
+label { display: flex; flex-direction: column; font-size: .85rem; gap: .25rem; }
+input { padding: .4rem; border: 1px solid #d1d5db; border-radius: 4px; }
+input.ng-invalid.ng-touched { border-color: #b91c1c; }
+.mono { font-family: ui-monospace, monospace; text-transform: uppercase; }
+.error { color: #b91c1c; font-size: .85rem; }
