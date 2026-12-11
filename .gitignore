@@ -1,0 +1,10 @@
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+coverage/
+*.user
+.vs/
+TestResults/
+client/package-lock.json

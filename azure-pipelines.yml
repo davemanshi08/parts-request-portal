@@ -1,0 +1,25 @@
+trigger: [main]
+pool: { vmImage: ubuntu-latest }
+
+stages:
+  - stage: Build
+    jobs:
+      - job: api
+        steps:
+          - task: UseDotNet@2
+            inputs: { packageType: sdk, version: 8.0.x }
+          - script: dotnet test server/PartsRequestPortal.sln --configuration Release --logger trx
+            displayName: Build and test API
+          - task: PublishTestResults@2
+            condition: always()
+            inputs: { testResultsFormat: VSTest, testResultsFiles: '**/*.trx' }
+      - job: client
+        steps:
+          - task: NodeTool@0
+            inputs: { versionSpec: 20.x }
+          - script: |
+              cd client
+              npm install
+              npx ng test --watch=false --code-coverage
+              npx ng build --configuration production
+            displayName: Test and build Angular client
